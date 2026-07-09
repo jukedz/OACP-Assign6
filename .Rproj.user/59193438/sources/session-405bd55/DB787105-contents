@@ -1,0 +1,148 @@
+---
+title: "OACP-W06-Shopify to Google Merchant Center Connection Lab"
+author: "Julie Diaz"
+date: today
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+    theme: none
+    css: styles.css
+editor: visual
+execute: 
+  freeze: auto
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction
+
+Juke Vintage is a secondhand and vintage clothing resale store built on Shopify as a practice store for this course. The store carries 10 curated pre-loved items organized into three collections: Clothing, Footwear, and Bags and Accessories. Products include designer items such as a Coach Signature Shoulder Bag and Dr. Martens Mary Jane Shoes, as well as activewear, dresses, and handmade accessories from brands including Nike, Alo Yoga, and Princess Polly. The store was built on a free Shopify trial using the domain bqbvqz-mv.myshopify.com and includes product pages with titles, descriptions, prices, images, and category tags, as well as an About page, Contact page, Shipping Policy, and Return Policy.
+
+# Connection Attempt Evidence
+
+To connect Juke Vintage to Google Merchant Center, the Google and YouTube app was located in the Shopify App Store and installed directly to the store.
+
+::: callout-note
+## App details
+
+The app is free to install, developed by Google LLC, and rated 4.5 stars with over 4,800 reviews.
+:::
+
+::: panel-tabset
+## App Store Listing
+
+![Google & YouTube app listing in the Shopify App Store](images/Google%20and%20Youtube%20App%20Screenshot.png){fig-alt="Google and YouTube app listing page in the Shopify App Store"}
+
+## Google Account Permissions
+
+After installation, the app prompted a Google account sign-in screen requesting permissions including the ability to manage product listings and accounts for Google Shopping, view Google Analytics data, and access Google Ads accounts. All permissions were granted using the julietdiaz131\@gmail.com Google account.
+
+![Google account permissions request screen](images/Google%20-%20Youtube%20Access%20Screenshot.png){fig-alt="Google account sign-in screen requesting Google and YouTube Channel permissions"}
+
+## Verify Online Store
+
+A new Google Merchant Center account was created under the name Juke Vintage with account ID 5821434754. As part of setup, the store's website was entered for verification.
+
+![Verify online store website step in Google Merchant Center](images/2%20out%20of%206%20tasks%20Screenshot.png){fig-alt="Google Merchant Center step to verify the online store website"}
+
+## Select Countries
+
+![Select the countries where products will show](images/3%20out%20of%206%20tasks%20Screenshot.png){fig-alt="Google Merchant Center step to select countries for product visibility"}
+:::
+
+# Product Sync or Product Listing Evidence
+
+Products did not successfully sync to Google Merchant Center during this setup attempt. The Merchant Center overview shown in @fig-overview showed 0 out of 6 tasks completed, and the "Your business on Google" panel showed no product status, indicating no products had been approved or listed.
+
+::: {#fig-overview}
+![Google Merchant Center overview showing 0 of 6 tasks completed](images/Google%20Merchant%20Center%20Screenshot.png){fig-alt="Google Merchant Center overview page showing 0 out of 6 tasks completed and no product status"}
+
+Google Merchant Center overview
+:::
+
+The App Setup screen in Shopify showed that the "Sync products and activate free listings" step remained incomplete. Google's AI assistant flagged that while the store's 10 products have solid descriptions and images, the biggest eligibility risk is the missing product condition field. Since Juke Vintage sells pre-owned and vintage items, Google requires the condition to be listed as "used" on every product listing. Without this field, all 10 products would likely be flagged or blocked from appearing in Google Shopping results. Additionally, because the store is password protected, Google was unable to crawl or verify the store, which prevented the product sync from initiating at all.
+
+# Setup Barriers and Warnings
+
+Several significant barriers were encountered during the connection attempt.
+
+::: panel-tabset
+## Store Requirements Incomplete
+
+The setup screen listed store requirements that had not yet been met, including removing the online store password, adding a refund policy and terms of service, and confirming contact information.
+
+![Incomplete store requirements checklist](images/Flagged%20Barriers%20Screenshot.png){fig-alt="Shopify app setup screen showing incomplete store requirements"}
+
+## Domain and Business Address Errors
+
+A red error appeared stating the domain was already claimed by a different account, along with a warning to add a business address.
+
+![Domain claimed error and business address warning](images/App%20Setup%20Errors%20Screenshot.png){fig-alt="Shopify app setup screen showing a domain claimed error and business address warning"}
+
+## Password Cannot Be Blank
+
+The Shopify preferences page returned an error when attempting to remove the store password, since a password is required on the free trial plan.
+
+![Password cannot be blank error in Shopify preferences](images/Password%20Barrier%20Screenshot.png){fig-alt="Shopify online store preferences page showing a password cannot be blank error"}
+
+## Google AI Flagged Concerns
+
+Google's AI assistant reviewed the store and immediately flagged two concerns: missing product condition fields on all listings, and the use of a .myshopify.com domain instead of a custom domain.
+
+![Google AI assistant flagging condition and domain concerns](images/Flagged%20Google%20AI%20Screenshot.png){fig-alt="Shopify app setup screen with Google AI assistant panel flagging missing product condition and domain concerns"}
+:::
+
+The barriers encountered were:
+
+1.  **Store password protection**. The most critical barrier was the Shopify free trial password protecting the store. Google cannot verify, crawl, or claim a password-protected domain. The setup screen showed "Create an online store, Remove your online store password" as an incomplete requirement, and the Continue button remained greyed out and unclickable because of this. Removing the password requires either a paid Shopify plan or a custom domain, neither of which is available on a free trial.
+2.  **Domain already claimed error**. A red error appeared stating that the domain was already claimed by a different account, meaning the .myshopify.com domain was associated with another Google Merchant Center account. This prevented smooth domain verification and would require a domain transfer or a custom domain to resolve.
+3.  **Missing business address**. A yellow warning appeared requesting a business address to be added under business information in Google Merchant Center. Without a verified business address, the Merchant Center account cannot be fully approved.
+4.  **Missing product condition field**. Google's AI assistant flagged that all 10 products were missing the condition field (new vs. used). For a vintage and secondhand resale store like Juke Vintage, this is a critical field since Google requires it for pre-owned items, and it is the number one reason vintage sellers get flagged or rejected.
+5.  **No custom domain**. The .myshopify.com subdomain is a known barrier for Google Merchant Center. Google prefers and in many cases requires a custom domain, such as jukevintage.com, for website verification and store credibility.
+6.  **Missing refund policy and terms of service in footer**. Google required that the refund policy and terms of service be linked in the footer navigation menu. This was resolved during the setup process by adding the policy to the footer, and was confirmed with a checkmark.[^1]
+
+[^1]: This was the one barrier fully resolved during the session; the rest remained outstanding due to free trial limitations.
+
+# Fixes Needed
+
+After resolving the refund policy and contact information items, the store requirements checklist showed further progress, as seen below.
+
+::: {#fig-progress}
+![Store requirements checklist after resolving refund policy and contact information](images/Set%20up%20Progress%20Screenshot.png){fig-alt="Shopify app setup screen showing store requirements progress after resolving refund policy and contact information"}
+
+Progress after resolving addressable requirements
+:::
+
+For a real business to successfully use Google Merchant Center, the following fixes would be required:
+
+-   **Upgrade to a paid Shopify plan.** This is the most urgent fix. A paid plan removes the store password and makes the store publicly accessible, which is required for Google to verify and crawl the site.
+-   **Purchase a custom domain.** A domain like jukevintage.com would replace the .myshopify.com URL, resolve the domain claiming conflict, and significantly improve store credibility with both Google and customers.
+-   **Add a condition field to all products.** Every product listing would need the condition field set to "used" since all Juke Vintage items are secondhand. This is a required field for Google Shopping and the top reason vintage sellers get rejected.
+-   **Add a verified business address.** A real business address needs to be entered in Google Merchant Center under business information for the account to be fully approved.
+-   **Improve product titles for searchability.** Product titles like "Women's Brown and Tan Boots" could be improved to include the brand, condition, and size to be more searchable, for example "Pre-Owned Brown Faux Leather Biker Boots, Women's Size 8.5."
+-   **Resolve the domain claiming conflict.** The existing domain claim by another Merchant Center account would need to be transferred or resolved before verification can proceed.
+
+# CPP Farm Store Reflection
+
+Based on my experience attempting to connect Juke Vintage to Google Merchant Center, CPP Farm Store would need to address several important areas before successfully connecting its Shopify store to Google and launching Google Shopping Ads.
+
+The most foundational requirement is having a publicly accessible store on a custom domain. During my setup attempt, the free Shopify trial's password protection was the single biggest blocker, preventing Google from verifying the store and making the Continue button on the setup screen completely unclickable. For CPP Farm Store, this means investing in a paid Shopify plan and a custom domain such as cppfarmstore.com before attempting any Google Merchant Center connection. A .myshopify.com URL will create domain claiming conflicts and hurt store credibility in Google's eyes.
+
+Product data quality is the second major area CPP Farm Store needs to prepare. From my experience, Google's AI immediately flagged missing product condition fields as the top eligibility risk. For CPP Farm Store's gift baskets and specialty food items, this means every product listing needs complete and accurate information including product type, category, availability, price, and brand. Product titles should follow a clear format that includes the store name, product type, and key attributes, for example "CPP Farm Store Seasonal Gift Basket, Pickup Only" rather than just "Gift Basket." Descriptions should explain what is inside, who the product is for, and how to order or pick it up.
+
+Product photography is another key factor. Google Shopping is a highly visual channel, and low-quality or inconsistent images will hurt a store's performance even if the product data is complete. CPP Farm Store's gift basket photos are strong based on what I reviewed, but they would need to ensure images have clean backgrounds, accurate color representation, and no promotional text overlaid on the image, all of which are Google requirements.
+
+Finally, CPP Farm Store needs clear and accessible store policies before connecting to Google. During my setup attempt, Google explicitly required a refund policy and terms of service to be linked in the footer navigation, a shipping policy, and confirmed contact information. CPP Farm Store should create clear pages for each of these, making sure to address its specific situation around pickup-only items, substitution policies for gift baskets, and lead time requirements before orders are ready. These policies build customer trust and are non-negotiable for Google Merchant Center approval.
+
+# Appendix
+
+-   GitHub Page: [jukedz.github.io/OACP-Assign6/](https://jukedz.github.io/OACP-Assign6/)
+-   GitHub Repo: [github.com/jukedz/OACP-Assign6](https://github.com/jukedz/OACP-Assign6)

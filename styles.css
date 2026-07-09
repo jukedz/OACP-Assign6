@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --jv-cream: #faf6f0;
+  --jv-maroon: #7a1f2b;
+  --jv-maroon-dark: #5c1720;
+  --jv-text: #2c2422;
+  --jv-muted: #8a7d78;
+  --jv-border: #e6dcd3;
+}
+
+body {
+  background-color: var(--jv-cream);
+  color: var(--jv-text);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, .title {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--jv-maroon-dark);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.title {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+h1 {
+  border-bottom: 2px solid var(--jv-maroon);
+  padding-bottom: 0.3rem;
+}
+
+a {
+  color: var(--jv-maroon);
+}
+
+a:hover {
+  color: var(--jv-maroon-dark);
+}
+
+blockquote {
+  border-left: 3px solid var(--jv-maroon);
+  background-color: #fff;
+  padding: 0.8rem 1.2rem;
+  color: var(--jv-text);
+  font-style: italic;
+}
+
+.callout {
+  border-radius: 6px;
+  border-left-width: 4px;
+}
+
+.callout-note {
+  border-left-color: var(--jv-maroon) !important;
+}
+
+.callout-tip {
+  border-left-color: #9c8f4e !important;
+}
+
+figcaption, .figure-caption {
+  color: var(--jv-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table th {
+  background-color: var(--jv-maroon);
+  color: var(--jv-cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+}
+
+table th, table td {
+  border: 1px solid var(--jv-border);
+  padding: 0.5rem 0.8rem;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--jv-maroon-dark);
+  border-bottom: 3px solid var(--jv-maroon);
+  font-weight: 600;
+}
+
+.sourceCode {
+  border-radius: 6px;
+  border: 1px solid var(--jv-border);
+}
+
+#TOC {
+  background-color: #fff;
+  border: 1px solid var(--jv-border);
+  border-radius: 6px;
+}
